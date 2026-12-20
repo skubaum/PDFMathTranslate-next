@@ -553,6 +553,13 @@ def create_babeldoc_config(settings: SettingsModel, file: Path) -> BabelDOCConfi
     else:
         term_extraction_translator = get_term_translator(settings)
 
+    # Inform translators that support structured cache of the input document
+    for active_translator in (translator, term_extraction_translator):
+        if active_translator is not None and hasattr(
+            active_translator, "set_input_file"
+        ):
+            active_translator.set_input_file(file)
+
     # 设置分割策略
     split_strategy = None
     if settings.pdf.max_pages_per_part:

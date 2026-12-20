@@ -881,6 +881,83 @@ class ClaudeCodeSettings(BaseModel):
             raise ValueError("Claude Code path is required")
 
 
+class OpenCodeSettings(BaseModel):
+    """OpenCode local agent settings"""
+
+    translate_engine_type: Literal["OpenCode"] = Field(default="OpenCode")
+    support_llm: Literal["yes", "no"] = Field(
+        default="yes", description="Whether the translator supports LLM"
+    )
+    opencode_path: str = Field(
+        default="opencode",
+        description="Path to the OpenCode CLI executable (name on PATH or full path)",
+    )
+    opencode_model: str | None = Field(
+        default=None,
+        description=(
+            "Model for OpenCode CLI in provider/model format. "
+            "If empty, uses the OpenCode default model."
+        ),
+    )
+    opencode_timeout: str = Field(
+        default="180",
+        description="Timeout (seconds) for each OpenCode CLI translation call",
+    )
+
+    def validate_settings(self):
+        if not self.opencode_path or not self.opencode_path.strip():
+            raise ValueError("OpenCode CLI path is required")
+        self.opencode_path = _clean_string(self.opencode_path)
+        self.opencode_model = _clean_string(self.opencode_model) or None
+        self.opencode_timeout = _check_if_positive_float(
+            _clean_string(self.opencode_timeout) or "180",
+            field="Timeout",
+        )
+
+
+class AntigravitySettings(BaseModel):
+    """Antigravity (agy) local agent settings"""
+
+    translate_engine_type: Literal["Antigravity"] = Field(default="Antigravity")
+    support_llm: Literal["yes", "no"] = Field(
+        default="yes", description="Whether the translator supports LLM"
+    )
+    antigravity_path: str = Field(
+        default="agy",
+        description="Path to the Antigravity CLI executable (agy)",
+    )
+    antigravity_model: str | None = Field(
+        default=None,
+        description="Model for Antigravity CLI. If empty, uses the CLI default model.",
+    )
+    antigravity_effort: str = Field(
+        default="low",
+        description="Reasoning effort for Antigravity CLI (none/low/medium/high/xhigh/max)",
+    )
+    antigravity_timeout: str = Field(
+        default="180",
+        description="Timeout (seconds) for each Antigravity CLI translation call",
+    )
+
+    def validate_settings(self):
+        if not self.antigravity_path or not self.antigravity_path.strip():
+            raise ValueError("Antigravity CLI path is required")
+        self.antigravity_path = _clean_string(self.antigravity_path)
+        self.antigravity_model = _clean_string(self.antigravity_model) or None
+        effort = _clean_string(self.antigravity_effort) or "low"
+        valid_efforts = ("none", "low", "medium", "high", "xhigh", "max")
+        if effort not in valid_efforts:
+            raise ValueError(
+                f"Invalid antigravity_effort: {effort}. "
+                f"Valid values: {', '.join(valid_efforts)}"
+            )
+        self.antigravity_effort = effort
+        self.antigravity_timeout = _check_if_positive_float(
+            _clean_string(self.antigravity_timeout) or "180",
+            field="Timeout",
+        )
+
+
 class CLISettings(BaseModel):
     """CLI translator settings
 
@@ -971,6 +1048,8 @@ TRANSLATION_ENGINE_SETTING_TYPE: TypeAlias = (
     | QwenMtSettings
     | OpenAICompatibleSettings
     | ClaudeCodeSettings
+    | OpenCodeSettings
+    | AntigravitySettings
     | CLISettings
 )
 

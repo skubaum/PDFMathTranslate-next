@@ -5,6 +5,7 @@ from pdf2zh_next.config.model import SettingsModel
 from pdf2zh_next.config.model import TranslationSettings
 from pdf2zh_next.config.model import WatermarkOutputMode
 from pdf2zh_next.config.translate_engine_model import TRANSLATION_ENGINE_METADATA
+from pdf2zh_next.config.translate_engine_model import AntigravitySettings
 from pdf2zh_next.config.translate_engine_model import AnythingLLMSettings
 from pdf2zh_next.config.translate_engine_model import AzureOpenAISettings
 from pdf2zh_next.config.translate_engine_model import AzureSettings
@@ -20,6 +21,7 @@ from pdf2zh_next.config.translate_engine_model import GroqSettings
 from pdf2zh_next.config.translate_engine_model import ModelScopeSettings
 from pdf2zh_next.config.translate_engine_model import OllamaSettings
 from pdf2zh_next.config.translate_engine_model import OpenAISettings
+from pdf2zh_next.config.translate_engine_model import OpenCodeSettings
 from pdf2zh_next.config.translate_engine_model import QwenMtSettings
 from pdf2zh_next.config.translate_engine_model import SiliconFlowSettings
 from pdf2zh_next.config.translate_engine_model import TencentSettings
@@ -54,4 +56,6 @@ __all__ = [
     "DeepSeekSettings",
     "TRANSLATION_ENGINE_METADATA",
     "ClaudeCodeSettings",
+    "OpenCodeSettings",
+    "AntigravitySettings",
 ]

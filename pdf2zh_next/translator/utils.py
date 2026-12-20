@@ -69,8 +69,13 @@ def _create_translator_instance(
                     translator.pdf2zh_next_recommended_pool_max_workers
                 )
 
-            # Health check: perform a short translation ignoring cache to validate translator availability
-            translator.translate("Hello", ignore_cache=True)
+            # Health check: validate translator availability without retranslating
+            if hasattr(translator, "test_connection") and callable(
+                translator.test_connection
+            ):
+                translator.test_connection()
+            else:
+                translator.translate("Hello", ignore_cache=True)
             return translator, recommended_qps, recommended_pool_max_workers
 
     raise ValueError("No translator found")
