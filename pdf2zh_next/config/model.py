@@ -211,6 +211,14 @@ class PDFSettings(BaseModel):
         default=False,
         description="Skip formula offset calculation during processing",
     )
+    custom_font_path: str | None = Field(
+        default=None,
+        description="Path to a custom TTF/OTF font file to use for translated text",
+    )
+    font_size_multiplier: float = Field(
+        default=1.0,
+        description="Multiplier for font size in translated PDF (e.g. 1.2 for 20%% larger)",
+    )
 
 
 class SettingsModel(BaseModel):

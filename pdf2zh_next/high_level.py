@@ -581,7 +581,7 @@ def create_babeldoc_config(settings: SettingsModel, file: Path) -> BabelDOCConfi
 
     babeldoc_config = BabelDOCConfig(
         input_file=file,
-        font=None,
+        font=settings.pdf.custom_font_path,
         pages=settings.pdf.pages,
         output_dir=settings.translation.output,
         doc_layout_model=None,
@@ -627,6 +627,7 @@ def create_babeldoc_config(settings: SettingsModel, file: Path) -> BabelDOCConfi
         # Term extraction translator (can be different from main translator)
         term_extraction_translator=term_extraction_translator,
         term_pool_max_workers=settings.translation.term_pool_max_workers,
+        font_size_multiplier=settings.pdf.font_size_multiplier,
     )
     return babeldoc_config
 
